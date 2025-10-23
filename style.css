@@ -38,26 +38,30 @@ ol {
   height: 100vh;
   width: 100vw;
   font-family: Verdana, sans-serif;
-  font-size: 16px;
+  font-size: clamp(16px, calc(7.43px + 1.14vw), 36px);
   line-height: 1;
   font-weight: 400;
   display: grid;
-  grid-template-rows: 38px 1fr 44px;
-  gap: 10px;
+  grid-template-rows: clamp(60px, calc(25.71px + 4.57vw), 140px) 1fr clamp(44px, calc(28.57px + 2.06vw), 80px);
+  gap: clamp(10px, calc(-0.71px + 1.43vw), 35px);
   overflow: hidden;
+  box-sizing: border-box;
 }
 
 .header {
   width: 100%;
-  padding: 5px;
+  padding: clamp(5px, calc(2.86px + 0.29vw), 10px) clamp(5px, calc(2.86px + 0.29vw), 10px);
   background-color: #001229;
   display: flex;
   flex-direction: row;
   justify-content: space-between;
+  box-sizing: border-box;
+  align-items: center;
+  gap: clamp(30px, calc(-42.86px + 9.71vw), 200px);
 }
 
 .title {
-  font-size: 28px;
+  font-size: clamp(22px, calc(4.86px + 2.29vw), 62px);
   font-family: Georgia, serif;
   color: #f1f2f3;
   font-weight: 700;
@@ -65,18 +69,18 @@ ol {
 }
 
 .header .nemo-img {
-  height: 28px;
-  margin-right: 10px;
+  height: clamp(35px, calc(15.71px + 2.57vw), 80px);
 }
 
 .main {
   width: 100%;
   height: 100%;
-  padding-inline: 10px;
+  padding-inline: clamp(10px, calc(-15.71px + 3.43vw), 70px);
   line-height: 1.25;
+  box-sizing: border-box;
 }
 .main__text:not(:last-of-type) {
-  margin-bottom: 10px;
+  margin-bottom: clamp(10px, calc(3.57px + 0.86vw), 25px);
 }
 
 .main__link {
@@ -87,30 +91,41 @@ ol {
   font-weight: 550;
 }
 
+.topics {
+  margin-top: clamp(20px, calc(7.14px + 1.71vw), 50px);
+  margin-bottom: clamp(8px, calc(2.86px + 0.69vw), 20px);
+}
+
 .main ul li {
   list-style-type: square;
   color: #001229;
-  margin-left: 22px;
+  margin-left: clamp(30px, calc(-21.43px + 6.86vw), 150px);
+}
+
+.main ul li:not(:last-of-type) {
+  margin-bottom: clamp(8px, calc(3.71px + 0.57vw), 18px);
 }
 
 .footer {
   width: 100%;
-  padding: 6px 5px;
+  padding: clamp(8px, calc(3.71px + 0.57vw), 18px) clamp(10px, calc(3.57px + 0.86vw), 25px);
   background-color: #001229;
   display: flex;
   flex-direction: row;
   justify-content: space-between;
+  box-sizing: border-box;
+  align-items: center;
 }
 
 .footer .nemo-img {
-  height: 32px;
+  height: clamp(28px, calc(16.43px + 1.54vw), 55px);
 }
 
 .contacts {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: clamp(4px, calc(1.43px + 0.34vw), 10px);
   color: #cce6f3;
-  margin-right: 10px;
-  font-size: 14px;
+  font-size: clamp(12px, calc(6.86px + 0.69vw), 24px);
 }
+
